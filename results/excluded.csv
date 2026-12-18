@@ -1,0 +1,4 @@
+run_id,scenario,algorithm,safe_distance_m,max_speed_mps,accept_radius_m,smoothing_mode,planned_length_m,actual_distance_m,planning_time_ms,expanded_cells,replans,ortho_steps,diag_steps,turns,mission_time_s,min_obstacle_distance_m,max_speed_observed_mps,success,reason,mean_waypoint_error_m,waypoint_errors_m,excluded_because
+20261218_185917_T5,T5,C,0.700,0.700,0.200,until_converged,13.612,13.920,359.382,9377,1,106,130,1,41.940,0.659,0.775,так,,0.044,0.023;0.011;0.072;0.039;0.072,одночасно працювали дві симуляції
+20261218_190040_T2,T2,C,0.800,0.700,0.200,until_converged,0.000,0.000,0.000,0,0,0,0,0,0.000,inf,0.000,ні,відмова сервісу arm: автопілот не підтвердив команду,nan,,одночасно працювали дві симуляції
+20261218_190120_T5,T5,C,0.800,0.700,0.200,until_converged,13.783,14.141,291.477,4642,0,103,133,2,43.000,0.802,0.777,так,,0.071,0.066;0.074;0.076;0.058;0.079,одночасно працювали дві симуляції

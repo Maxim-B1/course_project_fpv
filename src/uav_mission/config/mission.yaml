@@ -1,0 +1,57 @@
+# Варіант 27: маршрут R13, алгоритм C (Weighted A*), відступ 0,8 м, швидкість 0,7 м/с.
+# Досліджуваний параметр: безпечний відступ (0,7; 0,8; 0,9 м).
+mission:
+  variant: 27
+  route_code: R13
+  waypoints:                    # зміщення (dx, dy) від фактичного старту, м
+    - [4.6, 0.8]
+    - [7.0, -0.4]
+    - [8.2, -1.1]
+    - [6.4, 0.5]
+    - [4.6, 1.4]
+  axis_signs: [1, -1]           # x = x0 + dx, y = y0 - dy (ENU); пояснення в README
+  target_altitude_m: 2.0
+  accept_radius_m: 0.20
+  intermediate_radius_m: 0.15   # для проміжних вершин шляху
+  max_speed_mps: 0.70
+  min_approach_speed_mps: 0.15
+  slowdown_radius_m: 1.0
+  control_rate_hz: 10.0
+  waypoint_hold_s: 1.0
+
+planner:
+  algorithm: C                  # A, B, C або D за Додатком В
+  safe_distance_m: 0.80
+  occ_threshold: 65
+  allow_unknown: true
+  unknown_cost_mult: 2.5
+  smoothing_mode: until_converged   # none | single | until_converged
+
+safety:                         # усі тайм-аути - у секундах часу симуляції
+  lidar_stop_distance_m: 0.60   # перешкода попереду ближче - зупинка й перебудова
+  lidar_sector_deg: 30.0        # половина сектора навколо напрямку руху
+  critical_distance_m: 0.40     # ближче в будь-якому напрямку - аварійна посадка
+  path_clearance_tolerance_m: 0.15
+  sensor_timeout_s: 2.0
+  map_timeout_s: 10.0
+  readiness_timeout_s: 90.0
+  service_timeout_s: 60.0
+  takeoff_timeout_s: 20.0
+  segment_timeout_s: 45.0
+  mission_timeout_s: 240.0
+  replan_timeout_s: 5.0
+  landing_timeout_s: 40.0
+
+# Координати перешкод - у системі світу Gazebo; старт дрона (0; 1.5).
+scenarios:
+  T1: {check_only: true}
+  T2: {}
+  T3:
+    static_obstacles:
+      - {x: 2.6, y: 1.1, size: 0.45}
+  T4:
+    dynamic_obstacles:
+      - {x: 2.6, y: 1.1, size: 0.45, after_m: 0.4}   # з'являється, коли дрон відлетів на after_m
+  T5:                           # перешкода та сама, що в T3; змінюється лише safe_distance_m
+    static_obstacles:
+      - {x: 2.6, y: 1.1, size: 0.45}
